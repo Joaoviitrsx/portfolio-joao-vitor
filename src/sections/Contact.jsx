@@ -3,7 +3,7 @@ import useInView from "../hooks/useInView";
 
 const EMAIL = "joaovitor079mm@gmail.com";
 
-const headlineLines = ["Let's build something.", "Say hello and let's talk."];
+const headlineLines = ["Let's build", "something together."];
 
 function Contact() {
   const [ref, inView] = useInView({ threshold: 0.3 });
@@ -12,8 +12,8 @@ function Contact() {
   return (
     <section id="contatos" className="scroll-mt-16 px-6 pt-24">
       <div ref={ref} className="mx-auto max-w-[1200px]">
-        <p className={`rise font-mono text-xs uppercase text-ash ${playClass}`}>
-          <span className="text-white">04</span> / contact
+        <p className={`rise font-mono text-xs tracking-[0.025em] text-ash ${playClass}`}>
+          04
         </p>
 
         <h2 className="display-heading mt-8 text-3xl sm:text-4xl lg:text-5xl">
@@ -50,7 +50,7 @@ function Contact() {
           className={`rise mt-8 ${playClass}`}
           style={{ "--d": "400ms" }}
         >
-          <SocialLinks />
+          <SocialLinks showCv={false} />
         </div>
       </div>
 
@@ -66,8 +66,6 @@ function Contact() {
         >
           @joavitrsx
         </a>
-
-        <span>A lot of coffee involved in this.</span>
       </footer>
     </section>
   );

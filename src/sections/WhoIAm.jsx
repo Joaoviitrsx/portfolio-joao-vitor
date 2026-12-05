@@ -75,7 +75,7 @@ function WhoIAm() {
   return (
     <section id="sobre" className="scroll-mt-16 px-6 py-24">
       <div className="mx-auto max-w-[1200px]">
-        <SectionHeader index="01" eyebrow="who i am" title="Who I am" />
+        <SectionHeader index="01" title="Who I am" />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           {/* FOTO */}
@@ -93,11 +93,6 @@ function WhoIAm() {
                 style={{ transform: "scale(1.16)" }}
               />
             </div>
-
-            <figcaption className="mt-4 flex items-center justify-between font-mono text-xs text-ash">
-              <span className="text-bone">João Vitor</span>
-              <span>Developer Full Stack</span>
-            </figcaption>
           </figure>
 
           {/* CONTEÚDO */}

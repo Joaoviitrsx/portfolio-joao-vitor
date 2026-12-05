@@ -36,13 +36,16 @@ const ghost =
   "inline-flex items-center gap-2 rounded-md border border-graphite bg-black px-4 py-3 text-sm text-white transition-[border-color,transform] duration-150 ease-out hover:-translate-y-px hover:border-white/60";
 
 // Botões "fantasma": fundo transparente, borda fina e texto branco.
-function SocialLinks() {
+// O CV fica só na Home; no contato aparecem só as redes.
+function SocialLinks({ showCv = true }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <a href={CV_URL} download className={ghost}>
-        <DownloadIcon className="size-4" />
-        Download CV
-      </a>
+      {showCv && (
+        <a href={CV_URL} download className={ghost}>
+          <DownloadIcon className="size-4" />
+          Download CV
+        </a>
+      )}
 
       <a
         href={LINKEDIN_URL}

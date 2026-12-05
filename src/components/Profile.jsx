@@ -4,7 +4,7 @@ import { INSTAGRAM_URL } from "./SocialLinks";
 function Profile() {
   return (
     <div className="flex items-center gap-4">
-      <div className="photo-in play size-14 shrink-0 overflow-hidden rounded-full border border-graphite" style={{ "--d": "300ms" }}>
+      <div className="photo-in play size-14 shrink-0 overflow-hidden rounded-md border border-graphite" style={{ "--d": "300ms" }}>
         <img
           src="/images/profile.jpg"
           alt="João Vitor"

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { CV_URL } from "./SocialLinks";
 
 const links = [
   { href: "#inicio", label: "Intro" },
@@ -37,7 +36,7 @@ function Navbar() {
   }, []);
 
   return (
-    <header className="nav-drop play fixed inset-x-0 top-0 z-50 border-b border-graphite bg-black/80 backdrop-blur-[25px]">
+    <header className="nav-drop play fixed inset-x-0 top-0 z-50 bg-black/80 backdrop-blur-[25px]">
       <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
         <a
           href="#inicio"
@@ -59,14 +58,6 @@ function Navbar() {
               {label}
             </a>
           ))}
-
-          <a
-            href={CV_URL}
-            download
-            className="rounded-md border border-graphite px-4 py-2 text-sm text-white transition-colors duration-150 ease-out hover:border-white/60"
-          >
-            Download CV
-          </a>
         </div>
 
         {/* MOBILE */}
@@ -92,7 +83,7 @@ function Navbar() {
 
       {/* MENU MOBILE */}
       {isOpen && (
-        <div className="flex flex-col gap-1 border-t border-graphite px-6 pt-3 pb-6 md:hidden">
+        <div className="flex flex-col gap-1 px-6 pt-1 pb-6 md:hidden">
           {links.map(({ href, label }, index) => (
             <a
               key={href}
@@ -105,15 +96,6 @@ function Navbar() {
               {label}
             </a>
           ))}
-
-          <a
-            href={CV_URL}
-            download
-            onClick={closeMenu}
-            className="mt-3 rounded-md border border-graphite px-4 py-3 text-center text-sm text-white"
-          >
-            Download CV
-          </a>
         </div>
       )}
     </header>

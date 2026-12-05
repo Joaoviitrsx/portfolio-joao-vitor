@@ -106,6 +106,20 @@ body {
   line-height: 1;
 }
 
+/* Tela do projeto misturada ao código: a imagem some aos poucos
+   em direção ao código (para baixo até 1280px, para a esquerda acima disso). */
+.project-media {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+@media (min-width: 80rem) {
+  .project-media {
+    -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 60%);
+    mask-image: linear-gradient(to right, transparent 5%, #000 60%);
+  }
+}
+
 /* ============================================================
    Fundo interativo: grade de pontos que acende ao redor do mouse.
    --mx / --my são atualizados em components/PointerBackground.jsx.
@@ -239,11 +253,6 @@ body {
   to { opacity: 1; transform: none; }
 }
 
-@keyframes draw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 /* Título que sobe de dentro de uma máscara */
 .line-mask {
   display: block;
@@ -275,18 +284,13 @@ body {
 .pop { opacity: 0; }
 .pop.play { animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) both; }
 
-/* Linha de progresso que se desenha */
-.draw { transform: scaleX(0); transform-origin: left; }
-.draw.play { animation: draw 1.4s var(--ease-out-expo) var(--d, 0ms) both; }
-
 /* Movimento reduzido: tudo aparece pronto, sem transições */
 @media (prefers-reduced-motion: reduce) {
   .line-mask > span,
   .rise,
   .photo-in,
   .nav-drop,
-  .pop,
-  .draw {
+  .pop {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;

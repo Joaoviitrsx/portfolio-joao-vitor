@@ -1,16 +1,16 @@
 import useInView from "../hooks/useInView";
 
-// Cabeçalho padrão das seções: rótulo em mono + título grande com tracking fechado.
-function SectionHeader({ index, eyebrow, title, description, className = "" }) {
+// Cabeçalho padrão das seções: número em mono + título grande com tracking fechado.
+function SectionHeader({ index, title, description, className = "" }) {
   const [ref, inView] = useInView();
   const playClass = inView ? "play" : "";
 
   return (
     <div ref={ref} className={className}>
       <p
-        className={`rise font-mono text-xs uppercase tracking-[0.025em] text-ash ${playClass}`}
+        className={`rise font-mono text-xs tracking-[0.025em] text-ash ${playClass}`}
       >
-        <span className="text-white">{index}</span> / {eyebrow}
+        {index}
       </p>
 
       <h2 className="section-heading mt-4 text-3xl sm:text-4xl">

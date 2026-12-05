@@ -60,8 +60,6 @@ const groups = [
       "The Dude",
       "OLT UNM 2000",
       "Smart OLT",
-      "Monitoramento de Redes",
-      "Diagnóstico e Resolução de Incidentes",
     ],
   },
 ];
@@ -145,7 +143,7 @@ function Skills() {
   return (
     <section id="skills" className="scroll-mt-16 px-6 py-24">
       <div className="mx-auto max-w-[1200px]">
-        <SectionHeader index="03" eyebrow="how i work" title="How I work" />
+        <SectionHeader index="03" title="How I work" />
 
         <div className="mt-16 border-b border-graphite">
           {groups.map((group, index) => (
