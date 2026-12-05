@@ -8,173 +8,149 @@ import {
   SiPostgresql,
   SiMariadb,
 } from "react-icons/si";
+import SectionHeader from "../components/SectionHeader";
+import useInView from "../hooks/useInView";
 
 const skills = [
+  { name: "JavaScript", Icon: SiJavascript },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "HTML5", Icon: SiHtml5 },
+  { name: "React", Icon: SiReact },
+  { name: "Tailwind CSS", Icon: SiTailwindcss },
+  { name: "Node.js", Icon: SiNodedotjs },
+  { name: "PostgreSQL", Icon: SiPostgresql },
+  { name: "MariaDB", Icon: SiMariadb },
+];
+
+const groups = [
   {
-    name: "JavaScript",
-    Icon: SiJavascript,
-    color: "#F7DF1E",
+    title: "Development",
+    description:
+      "Desenvolvimento de interfaces, aplicações, APIs e bancos de dados.",
+    showSkills: true,
+    items: ["Express.js", "REST APIs", "CRUD", "JSON"],
   },
   {
-    name: "TypeScript",
-    Icon: SiTypescript,
-    color: "#3178C6",
+    title: "Tools & Cloud",
+    description:
+      "Ferramentas, versionamento, sistemas e infraestrutura de ambiente.",
+    items: [
+      "Git",
+      "GitHub",
+      "Postman",
+      "AWS EC2",
+      "Linux / Ubuntu",
+      "Apache",
+      "Redis",
+    ],
   },
   {
-    name: "HTML5",
-    Icon: SiHtml5,
-    color: "#E34F26",
-  },
-  {
-    name: "React",
-    Icon: SiReact,
-    color: "#61DAFB",
-  },
-  {
-    name: "Tailwind CSS",
-    Icon: SiTailwindcss,
-    color: "#06B6D4",
-  },
-  {
-    name: "Node.js",
-    Icon: SiNodedotjs,
-    color: "#5FA04E",
-  },
-  {
-    name: "PostgreSQL",
-    Icon: SiPostgresql,
-    color: "#4169E1",
-  },
-  {
-    name: "MariaDB",
-    Icon: SiMariadb,
-    color: "#003545",
+    title: "Infrastructure",
+    description:
+      "Redes, monitoramento, infraestrutura e diagnóstico de incidentes.",
+    items: [
+      "TCP/IP",
+      "DNS",
+      "DHCP",
+      "VLANs",
+      "Rotas Virtuais",
+      "MikroTik",
+      "Zabbix",
+      "Grafana",
+      "The Dude",
+      "OLT UNM 2000",
+      "Smart OLT",
+      "Monitoramento de Redes",
+      "Diagnóstico e Resolução de Incidentes",
+    ],
   },
 ];
 
+// Etiquetas em mono que aparecem uma após a outra (55 ms de intervalo).
+const Badges = ({ items, play, baseDelay = 0 }) => (
+  <div className="flex flex-wrap gap-2">
+    {items.map((item, index) => (
+      <span
+        key={item}
+        className={`rise rounded-md border border-graphite bg-black px-3 py-1.5 font-mono text-xs text-ash ${
+          play ? "play" : ""
+        }`}
+        style={{ "--d": `${baseDelay + index * 55}ms` }}
+      >
+        {item}
+      </span>
+    ))}
+  </div>
+);
+
+const SkillTiles = ({ play }) => (
+  <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    {skills.map(({ name, Icon }, index) => (
+      <div
+        key={name}
+        className={`pop ${play ? "play" : ""}`}
+        style={{ "--d": `${200 + index * 70}ms` }}
+      >
+        <div className="flex items-center gap-3 rounded-2xl border border-graphite bg-black p-4 transition-[border-color,transform] duration-150 ease-out hover:-translate-y-1 hover:border-white/30">
+          <Icon className="size-5 shrink-0 text-bone" aria-hidden="true" />
+          <span className="text-sm text-bone">{name}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const Group = ({ index, title, description, showSkills, items }) => {
+  const [ref, inView] = useInView({ threshold: 0.15 });
+  const playClass = inView ? "play" : "";
+
+  return (
+    <div
+      ref={ref}
+      className="grid gap-8 border-t border-graphite py-12 lg:grid-cols-[4fr_8fr] lg:gap-16"
+    >
+      <div>
+        <p className={`rise font-mono text-xs text-ash ${playClass}`}>
+          0{index + 1}.
+        </p>
+        <h3 className="mt-3 text-xl font-medium text-bone">
+          <span
+            className={`line-mask ${playClass}`}
+            style={{ "--d": "60ms" }}
+          >
+            <span>{title}</span>
+          </span>
+        </h3>
+        <p
+          className={`rise mt-3 text-sm text-ash ${playClass}`}
+          style={{ "--d": "150ms" }}
+        >
+          {description}
+        </p>
+      </div>
+
+      <div>
+        {showSkills && <SkillTiles play={inView} />}
+        <Badges
+          items={items}
+          play={inView}
+          baseDelay={showSkills ? 500 : 100}
+        />
+      </div>
+    </div>
+  );
+};
+
 function Skills() {
   return (
-    <section
-      id="skills"
-      className="min-h-screen bg-neutral-200 px-6 py-20 sm:px-8 sm:py-24"
-    >
-      <div className="mx-auto max-w-[1700px]">
-        {/* TÍTULO */}
-        <div className="mb-12 sm:mb-16">
-          <h1 className="text-5xl font-semibold uppercase tracking-tight sm:text-5xl">
-            How I Work
-          </h1>
-        </div>
+    <section id="skills" className="scroll-mt-16 px-6 py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <SectionHeader index="03" eyebrow="how i work" title="How I work" />
 
-        {/* DEVELOPMENT */}
-        <div>
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-[#376646] sm:text-3xl">
-              01. Development
-            </h2>
-
-            <p className="mt-2 max-w-2xl text-sm text-zinc-500 sm:text-base">
-              Desenvolvimento de interfaces, aplicações, APIs e bancos de dados.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-8">
-            {skills.map(({ name, Icon, color }) => (
-              <div
-                key={name}
-                className="group flex aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-white p-4 transition-transform duration-300 hover:-translate-y-1 sm:gap-4 sm:p-6"
-              >
-                <div className="grid size-12 place-items-center rounded-full bg-zinc-900 transition-transform duration-300 group-hover:scale-105 sm:size-16">
-                  <Icon className="size-6 sm:size-8" style={{ color }} />
-                </div>
-
-                <span className="text-center text-xs font-medium sm:text-sm">
-                  {name}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {["Express.js", "REST APIs", "CRUD", "JSON"].map((item) => (
-              <span
-                key={item}
-                className="rounded-full bg-white px-3 py-2 text-xs sm:px-4 sm:text-sm"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* TOOLS & CLOUD */}
-        <div className="mt-16 border-t border-zinc-300 pt-10 sm:mt-16 sm:pt-12">
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-[#376646] sm:text-3xl">
-              02. Tools & Cloud
-            </h2>
-
-            <p className="mt-2 text-sm text-zinc-500 sm:text-base">
-              Ferramentas, versionamento, sistemas e infraestrutura de ambiente.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {[
-              "Git",
-              "GitHub",
-              "Postman",
-              "AWS EC2",
-              "Linux / Ubuntu",
-              "Apache",
-              "Redis",
-            ].map((item) => (
-              <span
-                key={item}
-                className="rounded-full bg-white px-4 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* INFRASTRUCTURE */}
-        <div className="mt-16 border-t border-zinc-300 pt-10 sm:pt-12">
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-[#376646] sm:text-3xl">
-              03. Infrastructure
-            </h2>
-
-            <p className="mt-2 text-sm text-zinc-500 sm:text-base">
-              Redes, monitoramento, infraestrutura e diagnóstico de incidentes.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {[
-              "TCP/IP",
-              "DNS",
-              "DHCP",
-              "VLANs",
-              "Rotas Virtuais",
-              "MikroTik",
-              "Zabbix",
-              "Grafana",
-              "The Dude",
-              "OLT UNM 2000",
-              "Smart OLT",
-              "Monitoramento de Redes",
-              "Diagnóstico e Resolução de Incidentes",
-            ].map((item) => (
-              <span
-                key={item}
-                className="rounded-full bg-white px-3 py-2 text-xs sm:px-4 sm:py-2 sm:text-sm"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
+        <div className="mt-16 border-b border-graphite">
+          {groups.map((group, index) => (
+            <Group key={group.title} index={index} {...group} />
+          ))}
         </div>
       </div>
     </section>

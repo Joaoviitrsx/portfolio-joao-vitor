@@ -1,113 +1,71 @@
-import { useEffect, useRef, useState } from "react";
 import SocialLinks from "../components/SocialLinks";
 import Profile from "../components/Profile";
+import Cube from "../components/Cube";
+
+// Atraso de cada elemento da Intro (entrada escalonada de 55 ms).
+const stagger = (index) => ({ "--d": `${450 + index * 55}ms` });
 
 function Intro() {
-  const sectionRef = useRef(null);
-  const [transitionProgress, setTransitionProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-
-      const rect = sectionRef.current.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-
-      const rawProgress = -rect.top / (viewportHeight * 0.7);
-
-      const progress = Math.min(Math.max(rawProgress, 0), 1);
-
-      setTransitionProgress(progress);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  const startBackground = {
-    r: 229,
-    g: 229,
-    b: 229,
-  };
-
-  const endBackground = {
-    r: 55,
-    g: 102,
-    b: 70,
-  };
-
-  const r = Math.round(
-    startBackground.r +
-      (endBackground.r - startBackground.r) * transitionProgress,
-  );
-
-  const g = Math.round(
-    startBackground.g +
-      (endBackground.g - startBackground.g) * transitionProgress,
-  );
-
-  const b = Math.round(
-    startBackground.b +
-      (endBackground.b - startBackground.b) * transitionProgress,
-  );
-
-  const backgroundColor = `rgb(${r}, ${g}, ${b})`;
-
-  const textValue = Math.round(250 * transitionProgress);
-
-  const textColor = `rgb(${textValue}, ${textValue}, ${textValue})`;
-
   return (
     <section
-      ref={sectionRef}
       id="inicio"
-      className="relative min-h-screen overflow-hidden px-6 py-6 md:px-8"
-      style={{ backgroundColor }}
+      className="relative flex min-h-screen flex-col px-6 pt-32 pb-10 md:pt-40"
     >
-      <div className="mt-16 ml-0 md:ml-[8%]">
-        <SocialLinks />
+      <div className="mx-auto grid w-full max-w-[1200px] flex-1 items-center gap-16 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          {/* Pílula de anúncio */}
+          <a
+            href="#sobre"
+            className="rise play inline-flex items-center gap-2 rounded-md border border-graphite px-3 py-1.5 text-sm text-bone transition-colors duration-150 hover:border-white/60"
+            style={{ "--d": "100ms" }}
+          >
+            <span className="size-1.5 rounded-full bg-iris" />
+            Developer Full Stack — São Paulo, BR
+            <span className="text-ash">›</span>
+          </a>
+
+          <h1 className="display-heading mt-8 text-4xl sm:text-5xl lg:text-6xl">
+            <span className="line-mask play" style={{ "--d": "150ms" }}>
+              <span>Hello, I build</span>
+            </span>
+            <span className="line-mask play" style={{ "--d": "260ms" }}>
+              <span>the web.</span>
+            </span>
+          </h1>
+
+          <p
+            className="rise play mt-8 max-w-md text-lg text-ash"
+            style={stagger(0)}
+          >
+            Web Developer and Experience Creator
+          </p>
+
+          <div className="rise play mt-10" style={stagger(1)}>
+            <SocialLinks />
+          </div>
+
+          <div className="rise play mt-14" style={stagger(2)}>
+            <Profile />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-center py-10 lg:py-0">
+          <Cube />
+        </div>
       </div>
 
-      <main className="flex flex-col pt-32 pl-0 md:pt-50 md:pl-[8%]">
-        <h1 className="text-5xl font-semibold leading-[0.96] tracking-tight sm:text-6xl md:text-[4.8vw]">
-          Hello, I build the web.
-          <br />
-          Web Developer and Experience Creator
-        </h1>
-      </main>
-
+      {/* Rodapé do hero */}
       <div
-        className="absolute bottom-24 left-6 md:bottom-27 md:left-[9%]"
-        style={{ color: textColor }}
+        className="rise play mx-auto mt-16 flex w-full max-w-[1200px] items-center justify-between border-t border-graphite pt-6 font-mono text-xs text-iron"
+        style={stagger(3)}
       >
-        <Profile />
-      </div>
-
-      <div className="absolute bottom-6 left-6 md:bottom-8 md:left-[3%]">
+        <span>A lot of coffee involved in this.</span>
         <a
-          href="https://www.instagram.com/joavitrsx/?__pwa=1"
-          target="_blank"
-          rel="noreferrer"
-          className="group relative inline-block text-sm"
-          style={{ color: textColor }}
+          href="#sobre"
+          className="transition-colors duration-150 hover:text-bone"
         >
-          @joavitrsx
-          <span
-            className="absolute -bottom-1 left-0 h-px w-full origin-center scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-            style={{ backgroundColor: "currentColor" }}
-          />
+          scroll ↓
         </a>
-      </div>
-
-      <div className="absolute bottom-6 right-6 text-right md:bottom-8 md:right-8">
-        <p className="text-xs sm:text-sm" style={{ color: textColor }}>
-          A lot of coffee involved in this.
-        </p>
       </div>
     </section>
   );

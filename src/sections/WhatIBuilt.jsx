@@ -1,3 +1,6 @@
+import SectionHeader from "../components/SectionHeader";
+import useInView from "../hooks/useInView";
+
 const projects = [
   {
     title: "Netflix Clone",
@@ -21,62 +24,115 @@ const projects = [
   },
 ];
 
-const mockBars = [
-  "w-3/5 h-[18%] bg-neutral-900",
-  "w-[85%] h-[12%] bg-neutral-400",
-  "w-[45%] h-[12%] bg-neutral-400",
-];
+const slugify = (text) => text.toLowerCase().replace(/\s+/g, "-");
 
-const MockPreview = () => (
-  <div className="flex h-full flex-col justify-end gap-2.5 p-[8%]">
-    {mockBars.map((bar) => (
-      <i key={bar} className={`block rounded-full ${bar}`} />
-    ))}
+const ArrowIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    className="size-4"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M7 17 17 7" />
+    <path d="M8 7h9v9" />
+  </svg>
+);
+
+// Janela de terminal usada como prévia enquanto o projeto não tem imagem.
+const TerminalPreview = ({ title }) => (
+  <div className="overflow-hidden rounded-2xl border border-graphite bg-black">
+    <div className="flex items-center gap-1.5 border-b border-graphite px-4 py-3">
+      {[0, 1, 2].map((dot) => (
+        <span key={dot} className="size-2 rounded-full bg-charcoal" />
+      ))}
+      <span className="ml-3 font-mono text-xs text-iron">
+        ~/{slugify(title)}
+      </span>
+    </div>
+
+    <div className="space-y-1.5 px-4 py-5 font-mono text-xs">
+      <p className="text-ash">
+        <span className="text-charcoal">$</span> cd{" "}
+        <span className="text-iris">{slugify(title)}</span>
+      </p>
+      <p className="text-ash">
+        <span className="text-charcoal">$</span> npm run dev
+      </p>
+      <p className="flex items-center gap-2 text-ash">
+        <span className="size-1.5 animate-pulse rounded-full bg-iris" />
+        building…
+      </p>
+    </div>
   </div>
 );
 
-const ProjectCard = ({ title, description, status, image }) => (
-  <div className="group block rounded-3xl bg-white p-3 sm:rounded-[28px] sm:p-4 md:even:mt-24">
-    <div className="aspect-16/10 overflow-hidden rounded-2xl bg-neutral-300 duration-300 sm:rounded-[18px] group-hover:scale-[0.97]">
-      {image ? (
-        <img src={image} alt={title} className="size-full object-cover" />
-      ) : (
-        <MockPreview />
-      )}
-    </div>
+const ProjectCard = ({ title, description, status, image, play, delay }) => (
+  <div className={`rise ${play ? "play" : ""}`} style={{ "--d": `${delay}ms` }}>
+    <article className="group flex h-full flex-col rounded-2xl border border-graphite bg-black p-6 sm:p-8 transition-[border-color,transform] duration-150 ease-out hover:-translate-y-1.5 hover:border-white/30">
+      <div className="overflow-hidden rounded-2xl">
+        <div className="transition-transform duration-150 ease-out group-hover:scale-[1.03]">
+          {image ? (
+            <img
+              src={image}
+              alt={title}
+              className="aspect-16/10 size-full object-cover"
+            />
+          ) : (
+            <TerminalPreview title={title} />
+          )}
+        </div>
+      </div>
 
-    <div className="flex items-start justify-between gap-4 px-1 pb-2 pt-5 sm:px-2">
-      <div>
-        <h3 className="text-2xl font-bold leading-none tracking-tighter sm:text-3xl">
-          {title}
-        </h3>
+      <div className="mt-8 flex items-start justify-between gap-4">
+        <h3 className="text-xl font-medium text-bone">{title}</h3>
 
-        <p className="mt-2 max-w-[34ch] text-sm text-neutral-500 sm:text-[0.95rem]">
-          {description}
-        </p>
-
-        <span className="mt-4 inline-block text-[10px] font-medium uppercase tracking-[0.2em] text-[#376646] sm:text-xs">
-          {status}
+        <span className="grid size-8 shrink-0 place-items-center rounded-md border border-graphite text-bone transition-transform duration-150 ease-out group-hover:rotate-45">
+          <ArrowIcon />
         </span>
       </div>
-    </div>
+
+      <p className="mt-3 flex-1 text-sm text-ash">
+        {description}
+      </p>
+
+      <div className="mt-8 flex items-center gap-2 font-mono text-xs text-ash">
+        <span className="size-1.5 rounded-full bg-iris" />
+        {status}
+      </div>
+
+      {/* Linha de progresso que se desenha quando o card aparece */}
+      <div className="mt-4 h-px overflow-hidden bg-graphite">
+        <div
+          className={`draw h-full w-1/2 bg-bone ${play ? "play" : ""}`}
+          style={{ "--d": `${delay + 300}ms` }}
+        />
+      </div>
+    </article>
   </div>
 );
 
 function WhatIBuild() {
-  return (
-    <section
-      id="projetos"
-      className="min-h-screen bg-neutral-200 px-6 py-20 sm:px-8 sm:py-24"
-    >
-      <h2 className="mb-16 ml-0 text-4xl font-semibold tracking-tighter sm:mb-25 sm:ml-[6%] sm:text-5xl">
-        WHAT I BUILD
-      </h2>
+  const [gridRef, inView] = useInView({ threshold: 0.15 });
 
-      <div className="mx-auto grid max-w-[1700px] grid-cols-1 items-start gap-6 md:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard key={project.title} {...project} />
-        ))}
+  return (
+    <section id="projetos" className="scroll-mt-16 px-6 py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <SectionHeader index="02" eyebrow="what i build" title="What I build" />
+
+        <div ref={gridRef} className="mt-16 grid gap-4 md:grid-cols-3">
+          {projects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              {...project}
+              play={inView}
+              delay={index * 110}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

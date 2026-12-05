@@ -1,15 +1,302 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
-
-* {
-  font-family: "Plus Jakarta Sans", sans-serif;
-}
-
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap");
 @import "tailwindcss";
+
+/* ============================================================
+   Tema: preto absoluto, bordas finas em grafite e um único
+   acento violeta, reservado para código e e-mail.
+   ============================================================ */
+
+@theme {
+  /* Neutros, do fundo ao texto mais forte */
+  --color-void: #000000; /* fundo, cartões, sobreposições */
+  --color-graphite: #292d30; /* bordas de 1px e divisores */
+  --color-charcoal: #464a4d; /* código embutido, rótulos apagados */
+  --color-iron: #6e727a; /* traços decorativos, estados desativados */
+  --color-ash: #a1a4a5; /* texto corrido apagado, rótulos de emblemas */
+  --color-smoke: #abafb4; /* links, botões inativos, legendas */
+  --color-bone: #f0f0f0; /* texto principal, títulos secundários, ícones */
+  /* branco #fff: títulos principais e rótulos de botões */
+
+  /* Marca: violeta para e-mail, código e indicadores de status */
+  --color-iris: #9281f7;
+  --color-iris-glow: #baa7ff;
+
+  /* Acentos de apoio (pequenos detalhes de texto, nunca status) */
+  --color-signal: #3b9eff; /* foco */
+  --color-sky: #70b8ff;
+  --color-pulse: #3ad389;
+  --color-alarm: #ff9592;
+  --color-crimson: #ff6465;
+  --color-amber: #ffca16;
+  --color-amber-glow: #ffd60a;
+
+  /* Escala tipográfica da referência: Major Third (×1.25) a partir de 12px,
+     com os degraus arredondados para os valores usados na prática.
+     Os nomes padrão do Tailwind foram zerados; só existem estes tamanhos.
+     O tracking dos títulos mora no próprio degrau. */
+  --text-*: initial;
+  --text-xs: 0.75rem; /* 12px · mono, rótulos, legendas */
+  --text-xs--line-height: 1.33;
+  --text-sm: 0.875rem; /* 14px · UI, botões, navegação, mono */
+  --text-sm--line-height: 1.43;
+  --text-base: 1rem; /* 16px · corpo de texto */
+  --text-base--line-height: 1.5;
+  --text-lg: 1.25rem; /* 20px · subtítulo */
+  --text-lg--line-height: 1.3;
+  --text-xl: 1.5rem; /* 24px · cabeçalho-sm (peso 500) */
+  --text-xl--line-height: 1.5;
+  --text-2xl: 2rem; /* 32px */
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.5rem; /* 40px · título de seção no mobile */
+  --text-3xl--line-height: 1.2;
+  --text-3xl--letter-spacing: -0.05em;
+  --text-4xl: 3.5rem; /* 56px · título de seção */
+  --text-4xl--line-height: 1.2;
+  --text-4xl--letter-spacing: -0.05em;
+  --text-5xl: 4.8125rem; /* 77px · cabeçalho-lg */
+  --text-5xl--line-height: 1;
+  --text-5xl--letter-spacing: -0.01em;
+  --text-6xl: 6rem; /* 96px · display */
+  --text-6xl--line-height: 1;
+  --text-6xl--letter-spacing: -0.01em;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
 :root {
   scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html {
+  background: #000;
 }
 
 body {
   margin: 0;
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(146, 129, 247, 0.35);
+  color: #fff;
+}
+
+/* Foco de teclado em azul sinal, fino como as bordas. */
+:focus-visible {
+  outline: 1px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* Títulos: a mesma Inter do resto do site (com o corte Display nos
+   tamanhos grandes, via eixo opsz). Tamanho, altura de linha e tracking
+   vêm do degrau da escala: -0.05em até 56px, -0.01em em 77px e 96px. */
+.section-heading,
+.display-heading {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: #fff;
+}
+
+/* Hero e contato: altura de linha 1 em todos os tamanhos */
+.display-heading {
+  line-height: 1;
+}
+
+/* ============================================================
+   Fundo interativo: grade de pontos que acende ao redor do mouse.
+   --mx / --my são atualizados em components/PointerBackground.jsx.
+   ============================================================ */
+
+.pointer-bg {
+  --mx: 50vw;
+  --my: 30vh;
+  --dots: radial-gradient(circle, currentColor 1px, transparent 1.6px);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pointer-bg > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* Grade sempre visível, quase apagada */
+.pointer-bg__grid {
+  color: rgba(255, 255, 255, 0.07);
+  background-image: var(--dots);
+  background-size: 24px 24px;
+}
+
+/* A mesma grade, mais clara, só dentro de um círculo em volta do mouse */
+.pointer-bg__reveal {
+  color: rgba(255, 255, 255, 0.45);
+  background-image: var(--dots);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000 0%, transparent 75%);
+  mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000 0%, transparent 75%);
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+.pointer-bg.is-active .pointer-bg__reveal {
+  opacity: 1;
+}
+
+/* ============================================================
+   Cubo 3D do hero: preto, com arestas em grafite. A rotação é feita
+   em JS (components/Cube.jsx) para poder ser arrastada com o mouse.
+   ============================================================ */
+
+.cube-scene {
+  perspective: 1400px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cube-scene.is-dragging {
+  cursor: grabbing;
+}
+
+.cube-scene.is-dragging .cube-face,
+.cube-scene:hover .cube-face {
+  border-color: #3a3f43;
+}
+
+.cube {
+  --size: 180px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(-35deg);
+  will-change: transform;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #292d30;
+  background: #000;
+  transition: border-color 150ms ease-out;
+}
+
+.cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(calc(var(--size) / 2)); }
+.cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+@media (min-width: 640px) {
+  .cube { --size: 220px; }
+}
+
+@media (min-width: 1280px) {
+  .cube { --size: 280px; }
+}
+
+/* ============================================================
+   Animações (entrada, revelar ao rolar e hover)
+   Cada elemento começa escondido e só anima quando recebe .play.
+   --d define o atraso (escalonamento) de cada elemento.
+   ============================================================ */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes line-rise {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes photo-in {
+  from { opacity: 0; transform: translateY(40px); filter: blur(14px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes nav-drop {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Título que sobe de dentro de uma máscara */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.line-mask > span {
+  display: block;
+  transform: translateY(110%);
+}
+.line-mask.play > span {
+  animation: line-rise 1s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+/* Sobe 14px e aparece */
+.rise { opacity: 0; }
+.rise.play { animation: rise 0.9s var(--ease-out-expo) var(--d, 0ms) both; }
+
+/* Foto: sobe 40px, tira o desfoque e aparece */
+.photo-in { opacity: 0; }
+.photo-in.play { animation: photo-in 1.3s var(--ease-out-expo) var(--d, 0ms) both; }
+
+/* Navbar desce */
+.nav-drop { opacity: 0; }
+.nav-drop.play { animation: nav-drop 0.9s var(--ease-out-expo) var(--d, 0ms) both; }
+
+/* Escala 0.4 → 1 */
+.pop { opacity: 0; }
+.pop.play { animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) both; }
+
+/* Linha de progresso que se desenha */
+.draw { transform: scaleX(0); transform-origin: left; }
+.draw.play { animation: draw 1.4s var(--ease-out-expo) var(--d, 0ms) both; }
+
+/* Movimento reduzido: tudo aparece pronto, sem transições */
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span,
+  .rise,
+  .photo-in,
+  .nav-drop,
+  .pop,
+  .draw {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
