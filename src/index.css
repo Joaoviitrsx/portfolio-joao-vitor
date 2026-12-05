@@ -284,6 +284,63 @@ body {
 .pop { opacity: 0; }
 .pop.play { animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) both; }
 
+/* Cacos do cubo no contato (components/ShatteredCube.jsx).
+   A cena cobre a seção inteira, atrás do texto. O mundo usa a classe
+   .cube, então tem o mesmo --size e a mesma perspectiva da Intro. */
+.shatter-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.shatter-shard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #292d30;
+  will-change: transform;
+}
+
+/* Carrossel infinito de tecnologias (seção How I work).
+   A faixa tem a lista duas vezes e anda -50%, então o loop não tem emenda.
+   As pontas somem aos poucos e o carrossel pausa com o mouse em cima. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
 /* Movimento reduzido: tudo aparece pronto, sem transições */
 @media (prefers-reduced-motion: reduce) {
   .line-mask > span,
@@ -295,6 +352,23 @@ body {
     transform: none !important;
     filter: none !important;
     animation: none !important;
+  }
+
+  /* Sem movimento: os cards ficam parados, quebrando linha */
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee__track {
+    width: auto;
+    animation: none;
+  }
+  .marquee__group {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .marquee__group[aria-hidden="true"] {
+    display: none;
   }
 
   *,
